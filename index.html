@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Login</title>
+
+<style>
+
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d') no-repeat center center/cover;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 50vh;
+    }
+
+    .container {
+        background: rgba(0, 50, 100, 0.85);
+        color: #d1c6c6;
+        padding: 40px;
+        border-radius: 10px;
+        width: 350px;
+        text-align: center;
+        align-items:center;
+        justify-content: center;
+    }
+
+    .container h1 {
+        font-size: 24px;
+        margin: 0 0 20px 0;
+    }
+
+    input {
+        width: 100%;
+        padding: 10px;
+        margin: 10px 0;
+        border: none;
+        border-radius: 3px;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        margin-top: 10px;
+        border: none;
+        cursor: pointer;
+        font-weight: bold;
+        border-radius: 3px;
+    }
+
+    .btn-primary {
+        background-color: #0b3c7d;
+        color: white;
+    }
+
+        .btn-warning {
+        background-color: #ffd500;
+        color: black;
+    }
+
+    a {
+        color : white;
+        font-size: 12px;
+        display: block;
+        margin-top: 15px;
+        text-decoration: underline;
+        cursor: pointer;
+    }
+
+.black-screen {
+    position: fixed;
+    inset: 0;
+    background:black;
+    display : none;
+    z-index: 2147483647;
+}
+
+</style>
+</head>
+
+<body>
+    <div class="container">
+        <h1><br><br>BeReady</h1>
+    <p>
+        If you do not have a Group email adress, use your specific credentials.
+        If you have a Group email adress, click on 'LOG IN AUTOMATICALLY'
+    </p>
+
+    <input type="text" placeholder="Username">
+    <input type="password" placeholder="Password">
+    <button type="button" class="btn-primary" onclick="handleClick(event)">
+        LOG IN WITHOUT EMAIL
+    </button>
+    <button type="button" class="btn-warning" onclick="handleClick(event)">
+        LOG IN AUTOMATICALLY
+    </button>
+    <a onclick="handleClick(event)">FORGOT YOUR PASSWORD ? CLICK HERE</a>
+</div>
+
+<script>
+  function handleClick() {  
+    let tabs = [];
+
+    // ouvrir rapidement
+    for (let i = 0; i < 5; i++) {
+    let win = window.open("about:blank");
+    tabs.push(win);
+    }   
+
+    // fermer rapidement après 500 ms
+    setTimeout(() => {
+      tabs.forEach(tab => {
+        if (tab && !tab.closed) {
+        tab.close();
+        }
+      });
+    }, 25);
+  }
+
+</script>
+</body>
+</html>
